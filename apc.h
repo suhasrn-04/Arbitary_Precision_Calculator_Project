@@ -1,45 +1,52 @@
 #ifndef APC_H
 #define APC_H
 
-#include<stdio.h>
-#include<stdlib.h>
-#include<string.h>
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
 
-typedef enum
-{
-    FAILURE,
-    SUCCESS
-} Status;
+#define SUCCESS 0
+#define FAILURE -1
+#define LIST_EMPTY -2
 
+// Doubly Linked List structure
 typedef struct node
 {
     struct node *prev;
     int data;
     struct node *next;
-} Node;
 
-/* Validation functions */
-Status validate_cla(int argc, char *argv[]);
-Status validate_number(char *str);
-Status validate_operator(char *str);
+} Dlist;
 
-/* Linked list functions */
+// Function declarations
 
-void insert_last(Node **head, Node **tail, int data);
-void insert_first(Node **head, Node **tail, int data);
-//void delete_first(Node **head, Node **tail);
-//void remove_leading_zeros(Node **head, Node **tail);
-void free_list(Node **head, Node **tail);
+// Insert digit at last
+int dl_insert_last(Dlist **head, Dlist **tail, int data);
 
-/* Operand functions */
+// Insert digit at first
+int dl_insert_first(Dlist **head, Dlist **tail, int data);
 
-void store_number(char *str, Node **head, Node **tail);
-//int compare_numbers(Node *tail1, Node *tail2);
+// Print list
+void print_list(Dlist *head);
 
-/* Arithmetic functions */
+// Addition
+int addition(Dlist **head1, Dlist **tail1,
+             Dlist **head2, Dlist **tail2,
+             Dlist **headR, Dlist **tailR);
 
-void addition(Node *tail1, Node *tail2, Node **head_res, Node **tail_res);
+// Subtraction
+int subtraction(Dlist **head1, Dlist **tail1,
+                Dlist **head2, Dlist **tail2,
+                Dlist **headR, Dlist **tailR);
 
-//void subtraction(Node *head1, Node *tail1, Node *head2, Node *tail2, Node **head_res, Node **tail_res);
+// Multiplication
+int multiplication(Dlist **head1, Dlist **tail1,
+                   Dlist **head2, Dlist **tail2,
+                   Dlist **headR, Dlist **tailR);
+
+// Division
+int division(Dlist **head1, Dlist **tail1,
+             Dlist **head2, Dlist **tail2,
+             Dlist **headR, Dlist **tailR);
 
 #endif
