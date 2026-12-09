@@ -255,3 +255,5 @@ int main(int argc, char *argv[])
 
     return status;
 }
+
+//./APC.out 100 / 5  output
